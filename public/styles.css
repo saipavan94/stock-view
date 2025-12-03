@@ -4,106 +4,176 @@
     box-sizing: border-box;
 }
 
+:root {
+    --primary-color: #0066ff;
+    --primary-dark: #0052cc;
+    --primary-light: #e6f0ff;
+    --success-color: #00c853;
+    --success-light: #e8f5e9;
+    --danger-color: #ff3d00;
+    --danger-light: #ffebe6;
+    --background-gradient: linear-gradient(135deg, #0a1929 0%, #1a2332 50%, #0a1929 100%);
+    --card-background: #ffffff;
+    --text-primary: #1a1a1a;
+    --text-secondary: #6b7280;
+    --text-light: #9ca3af;
+    --border-color: #e5e7eb;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+    --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.15);
+    --shadow-xl: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
 body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: var(--background-gradient);
     min-height: 100vh;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 20px;
-    color: #333;
+    color: var(--text-primary);
+    position: relative;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: '';
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(0, 102, 255, 0.15) 0%, transparent 70%);
+    top: -200px;
+    right: -200px;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+body::after {
+    content: '';
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(0, 200, 83, 0.1) 0%, transparent 70%);
+    bottom: -150px;
+    left: -150px;
+    border-radius: 50%;
+    pointer-events: none;
 }
 
 .container {
     width: 100%;
-    max-width: 600px;
+    max-width: 680px;
+    position: relative;
+    z-index: 1;
 }
 
 header {
     text-align: center;
-    margin-bottom: 40px;
+    margin-bottom: 50px;
     color: white;
 }
 
 header h1 {
-    font-size: 2.5rem;
-    margin-bottom: 10px;
-    font-weight: 700;
+    font-size: 3rem;
+    margin-bottom: 12px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(135deg, #ffffff 0%, #e6f0ff 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 .subtitle {
-    font-size: 1.1rem;
-    opacity: 0.9;
+    font-size: 1.125rem;
+    opacity: 0.85;
+    font-weight: 400;
+    letter-spacing: 0.01em;
 }
 
 main {
-    background: white;
-    border-radius: 20px;
-    padding: 40px;
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    background: var(--card-background);
+    border-radius: 24px;
+    padding: 48px;
+    box-shadow: var(--shadow-xl);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .search-section {
-    margin-bottom: 30px;
+    margin-bottom: 36px;
 }
 
 .input-group {
     display: flex;
-    gap: 10px;
-    margin-bottom: 15px;
+    gap: 12px;
+    margin-bottom: 20px;
 }
 
 #stockInput {
     flex: 1;
-    padding: 15px 20px;
-    border: 2px solid #e0e0e0;
-    border-radius: 12px;
-    font-size: 1rem;
-    transition: all 0.3s ease;
+    padding: 18px 24px;
+    border: 2px solid var(--border-color);
+    border-radius: 14px;
+    font-size: 1.0625rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     outline: none;
+    font-weight: 500;
+    background: #fafafa;
 }
 
 #stockInput:focus {
-    border-color: #667eea;
-    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    border-color: var(--primary-color);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(0, 102, 255, 0.08);
+    transform: translateY(-1px);
+}
+
+#stockInput::placeholder {
+    color: var(--text-light);
+    font-weight: 400;
 }
 
 #searchBtn {
-    padding: 15px 30px;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 18px 36px;
+    background: var(--primary-color);
     color: white;
     border: none;
-    border-radius: 12px;
-    font-size: 1rem;
+    border-radius: 14px;
+    font-size: 1.0625rem;
     font-weight: 600;
     cursor: pointer;
-    transition: all 0.3s ease;
-    min-width: 120px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    min-width: 140px;
+    box-shadow: 0 4px 12px rgba(0, 102, 255, 0.25);
 }
 
 #searchBtn:hover {
+    background: var(--primary-dark);
     transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+    box-shadow: 0 6px 20px rgba(0, 102, 255, 0.35);
 }
 
 #searchBtn:active {
     transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(0, 102, 255, 0.25);
 }
 
 #searchBtn:disabled {
-    opacity: 0.7;
+    opacity: 0.6;
     cursor: not-allowed;
+    transform: none;
 }
 
 .loader {
     display: inline-block;
-    width: 16px;
-    height: 16px;
+    width: 18px;
+    height: 18px;
     border: 3px solid rgba(255, 255, 255, 0.3);
     border-radius: 50%;
     border-top-color: white;
-    animation: spin 0.8s linear infinite;
+    animation: spin 0.7s linear infinite;
 }
 
 @keyframes spin {
@@ -113,58 +183,74 @@ main {
 .suggestions {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 10px;
     flex-wrap: wrap;
 }
 
 .suggestion-label {
-    font-size: 0.9rem;
-    color: #666;
-    font-weight: 500;
+    font-size: 0.9375rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+    letter-spacing: 0.01em;
 }
 
 .suggestion-btn {
-    padding: 6px 12px;
-    background: #f5f5f5;
-    border: 1px solid #e0e0e0;
-    border-radius: 6px;
-    font-size: 0.85rem;
+    padding: 8px 16px;
+    background: var(--primary-light);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 0.875rem;
     cursor: pointer;
-    transition: all 0.2s ease;
-    font-weight: 500;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    font-weight: 600;
+    color: var(--primary-color);
 }
 
 .suggestion-btn:hover {
-    background: #667eea;
+    background: var(--primary-color);
     color: white;
-    border-color: #667eea;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 102, 255, 0.2);
 }
 
 .error-message {
-    background: #fee;
-    border: 1px solid #fcc;
-    color: #c33;
-    padding: 15px 20px;
-    border-radius: 12px;
-    margin-bottom: 20px;
+    background: var(--danger-light);
+    border: 1px solid var(--danger-color);
+    color: #c62828;
+    padding: 18px 24px;
+    border-radius: 14px;
+    margin-bottom: 24px;
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
+    font-weight: 500;
+    animation: slideDown 0.3s ease;
 }
 
 .error-message::before {
     content: '⚠️';
-    font-size: 1.2rem;
+    font-size: 1.25rem;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
 .result-section {
-    animation: fadeIn 0.5s ease;
+    animation: fadeInUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-@keyframes fadeIn {
+@keyframes fadeInUp {
     from {
         opacity: 0;
-        transform: translateY(20px);
+        transform: translateY(30px);
     }
     to {
         opacity: 1;
@@ -173,70 +259,87 @@ main {
 }
 
 .stock-card {
-    border: 2px solid #f0f0f0;
-    border-radius: 16px;
-    padding: 30px;
-    background: linear-gradient(135deg, #f8f9ff 0%, #f0f4ff 100%);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 36px;
+    background: linear-gradient(135deg, #fafbfc 0%, #ffffff 100%);
+    box-shadow: var(--shadow-md);
 }
 
 .stock-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 20px;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--border-color);
 }
 
 .stock-header h2 {
-    font-size: 2rem;
-    color: #667eea;
+    font-size: 2.25rem;
+    color: var(--primary-color);
+    font-weight: 800;
+    letter-spacing: -0.02em;
 }
 
 .data-source {
-    font-size: 0.75rem;
-    color: #999;
-    background: white;
-    padding: 4px 8px;
-    border-radius: 4px;
+    font-size: 0.8125rem;
+    color: var(--text-light);
+    background: var(--primary-light);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
 }
 
 .price-display {
     text-align: center;
-    margin-bottom: 30px;
-    padding: 20px 0;
-    border-bottom: 2px solid #e0e0e0;
+    margin-bottom: 36px;
+    padding: 28px 0;
 }
 
 .current-price {
-    font-size: 3rem;
-    font-weight: 700;
-    color: #333;
-    margin-bottom: 10px;
+    font-size: 3.75rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+    letter-spacing: -0.03em;
+    line-height: 1;
 }
 
 .currency {
-    font-size: 2rem;
-    opacity: 0.7;
+    font-size: 2.5rem;
+    opacity: 0.5;
+    font-weight: 700;
+    margin-right: 4px;
 }
 
 .price-change {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    font-size: 1.2rem;
-    font-weight: 600;
+    gap: 12px;
+    font-size: 1.375rem;
+    font-weight: 700;
+    padding: 12px 24px;
+    border-radius: 12px;
+    display: inline-flex;
 }
 
 .price-change.positive {
-    color: #10b981;
+    color: var(--success-color);
+    background: var(--success-light);
 }
 
 .price-change.negative {
-    color: #ef4444;
+    color: var(--danger-color);
+    background: var(--danger-light);
 }
 
 .price-change::before {
-    font-size: 1.5rem;
+    font-size: 1.25rem;
+    font-weight: 900;
 }
 
 .price-change.positive::before {
@@ -250,60 +353,90 @@ main {
 .stock-details {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
+    gap: 16px;
 }
 
 .detail-item {
     background: white;
-    padding: 15px;
-    border-radius: 10px;
+    padding: 20px;
+    border-radius: 14px;
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 8px;
+    border: 1px solid var(--border-color);
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.detail-item:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
 }
 
 .detail-label {
-    font-size: 0.85rem;
-    color: #666;
-    font-weight: 500;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
 }
 
 .detail-value {
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: #333;
+    font-size: 1.375rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: -0.01em;
 }
 
 .demo-notice {
-    margin-top: 20px;
-    padding: 12px;
-    background: #fff3cd;
+    margin-top: 24px;
+    padding: 16px;
+    background: #fff8e1;
     border: 1px solid #ffc107;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    color: #856404;
+    border-radius: 12px;
+    font-size: 0.9375rem;
+    color: #f57c00;
     text-align: center;
+    font-weight: 500;
 }
 
 footer {
     text-align: center;
-    margin-top: 30px;
+    margin-top: 40px;
     color: white;
-    opacity: 0.8;
-    font-size: 0.9rem;
+    opacity: 0.7;
+    font-size: 0.9375rem;
+    font-weight: 400;
 }
 
+/* Responsive Design */
 @media (max-width: 600px) {
+    body {
+        padding: 16px;
+    }
+
     main {
-        padding: 25px;
+        padding: 32px 24px;
+        border-radius: 20px;
     }
 
     header h1 {
-        font-size: 2rem;
+        font-size: 2.25rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
     }
 
     .current-price {
-        font-size: 2.5rem;
+        font-size: 3rem;
+    }
+
+    .currency {
+        font-size: 2rem;
+    }
+
+    .stock-header h2 {
+        font-size: 1.875rem;
     }
 
     .stock-details {
@@ -316,5 +449,23 @@ footer {
 
     #searchBtn {
         width: 100%;
+    }
+
+    .stock-card {
+        padding: 28px;
+    }
+}
+
+@media (max-width: 400px) {
+    header h1 {
+        font-size: 1.875rem;
+    }
+
+    .current-price {
+        font-size: 2.5rem;
+    }
+
+    .detail-value {
+        font-size: 1.125rem;
     }
 }

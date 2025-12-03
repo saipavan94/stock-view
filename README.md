@@ -1,16 +1,16 @@
 # Stock View
 
-A web application for looking up current stock prices in real-time.
+A modern web application for looking up real-time stock prices with a professional-grade user interface.
 
 ## Features
 
-- **Simple Interface**: Clean, user-friendly input field for entering stock ticker symbols
-- **Real-time Prices**: Fetches current stock prices from reliable financial APIs
+- **Modern Interface**: Clean, professional design with smooth animations and transitions
+- **Real-time Prices**: Fetches current stock prices directly from Yahoo Finance - no API key required!
 - **Comprehensive Data**: Displays current price, price changes, open/high/low prices, and previous close
 - **Error Handling**: Clear error messages for invalid or non-existent stock tickers
 - **Popular Stocks**: Quick access buttons for commonly searched stocks
 - **Responsive Design**: Works seamlessly on desktop and mobile devices
-- **Demo Mode**: Works out-of-the-box with demo data for popular stocks
+- **Professional UI**: Inspired by modern financial dashboards with excellent typography and visual hierarchy
 
 ## Prerequisites
 
@@ -30,17 +30,6 @@ cd stock-view
 npm install
 ```
 
-3. (Optional) Configure API keys for live data:
-   - Copy `.env.example` to `.env`
-   - Add your API keys from:
-     - [Finnhub](https://finnhub.io/) - Free tier available
-     - [Alpha Vantage](https://www.alphavantage.co/) - Free tier available
-
-```bash
-cp .env.example .env
-# Edit .env and add your API keys
-```
-
 ## Usage
 
 1. Start the application:
@@ -53,28 +42,26 @@ npm start
 http://localhost:3000
 ```
 
-3. Enter a stock ticker symbol (e.g., AAPL, GOOGL, MSFT) and click "Get Price"
+3. Enter a stock ticker symbol (e.g., AAPL, GOOGL, MSFT) and click "Get Quote"
 
-## API Data Sources
+## API Data Source
 
-The application supports multiple data sources for reliability:
+The application uses **Yahoo Finance** API through the `yahoo-finance2` npm package:
 
-1. **Finnhub API** (Primary) - Requires API key
-2. **Alpha Vantage** (Secondary) - Requires API key
-3. **Demo Data** (Fallback) - Works without API keys for popular stocks
-
-Without API keys configured, the application will use demo data for popular stocks like AAPL, GOOGL, MSFT, AMZN, TSLA, etc.
+- **No API key required** - Works out of the box
+- **Real-time data** - Live stock prices and market data
+- **Reliable** - Direct integration with Yahoo Finance
+- **Comprehensive** - Access to price, volume, market cap, and more
 
 ## Project Structure
 
 ```
 stock-view/
-├── server.js           # Express backend server
+├── server.js           # Express backend server with Yahoo Finance integration
 ├── package.json        # Project dependencies
-├── .env.example        # Environment variables template
 ├── public/             # Frontend files
 │   ├── index.html      # Main HTML page
-│   ├── styles.css      # Styling
+│   ├── styles.css      # Modern, professional styling
 │   └── app.js          # Frontend JavaScript
 └── README.md           # This file
 ```
@@ -85,8 +72,8 @@ The application handles various error cases:
 
 - **Invalid Ticker Format**: Shows error if ticker contains invalid characters
 - **Stock Not Found**: Clear message when ticker doesn't exist
-- **API Failures**: Graceful fallback to alternative data sources
-- **Network Issues**: User-friendly error messages for connectivity problems
+- **API Failures**: User-friendly error messages for connectivity problems
+- **Network Issues**: Graceful error handling with helpful messages
 
 ## Development
 
@@ -99,8 +86,19 @@ npm run dev
 
 - **Backend**: Node.js, Express.js
 - **Frontend**: Vanilla JavaScript, HTML5, CSS3
-- **APIs**: Finnhub, Alpha Vantage
-- **HTTP Client**: Axios
+- **API**: Yahoo Finance (via yahoo-finance2 package)
+- **Design**: Modern CSS with gradients, shadows, and smooth animations
+
+## Design Features
+
+The application features a professional-grade UI with:
+- Dark gradient background with subtle effects
+- Clean, modern card-based layout
+- Smooth animations and transitions
+- Professional color scheme (blue primary, green for gains, red for losses)
+- Excellent typography and spacing
+- Responsive design for all screen sizes
+- Hover effects and interactive elements
 
 ## Future Enhancements
 
@@ -110,6 +108,7 @@ Potential features for future versions:
 - Watchlist functionality
 - Real-time updates with WebSockets
 - Additional market data (volume, market cap, etc.)
+- Dark/light mode toggle
 
 ## Contributing
 

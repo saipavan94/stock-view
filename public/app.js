@@ -91,12 +91,8 @@ function displayStockData(data) {
     lowPrice.textContent = stock.low ? `$${formatCurrency(stock.low)}` : '-';
     prevClose.textContent = stock.previousClose ? `$${formatCurrency(stock.previousClose)}` : '-';
     
-    // Show demo notice if using demo data
-    if (stock.demo) {
-        demoNotice.style.display = 'block';
-    } else {
-        demoNotice.style.display = 'none';
-    }
+    // Hide demo notice for real Yahoo Finance data
+    demoNotice.style.display = 'none';
     
     // Show result section
     hideError();
