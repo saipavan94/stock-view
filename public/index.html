@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock View - Real-time Stock Prices</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Stock View</h1>
+            <p class="subtitle">Real-time market data powered by Yahoo Finance</p>
+        </header>
+
+        <main>
+            <div class="search-section">
+                <form id="stockForm">
+                    <div class="input-group">
+                        <input 
+                            type="text" 
+                            id="stockInput" 
+                            placeholder="Enter stock ticker (e.g., AAPL, GOOGL, MSFT)" 
+                            autocomplete="off"
+                            required
+                        >
+                        <button type="submit" id="searchBtn">
+                            <span id="btnText">Get Quote</span>
+                            <span id="btnLoader" class="loader" style="display: none;"></span>
+                        </button>
+                    </div>
+                    <div class="suggestions">
+                        <span class="suggestion-label">Popular:</span>
+                        <button type="button" class="suggestion-btn" data-symbol="AAPL">AAPL</button>
+                        <button type="button" class="suggestion-btn" data-symbol="GOOGL">GOOGL</button>
+                        <button type="button" class="suggestion-btn" data-symbol="MSFT">MSFT</button>
+                        <button type="button" class="suggestion-btn" data-symbol="AMZN">AMZN</button>
+                        <button type="button" class="suggestion-btn" data-symbol="TSLA">TSLA</button>
+                    </div>
+                </form>
+            </div>
+
+            <div id="errorMessage" class="error-message" style="display: none;"></div>
+
+            <div id="resultSection" class="result-section" style="display: none;">
+                <div class="stock-card">
+                    <div class="stock-header">
+                        <h2 id="stockSymbol"></h2>
+                        <span id="dataSource" class="data-source"></span>
+                    </div>
+                    
+                    <div class="price-display">
+                        <div class="current-price">
+                            <span class="currency">$</span>
+                            <span id="currentPrice" class="price-value"></span>
+                        </div>
+                        <div id="priceChange" class="price-change">
+                            <span id="changeValue"></span>
+                            <span id="changePercent"></span>
+                        </div>
+                    </div>
+
+                    <div class="stock-details">
+                        <div class="detail-item">
+                            <span class="detail-label">Open</span>
+                            <span id="openPrice" class="detail-value">-</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">High</span>
+                            <span id="highPrice" class="detail-value">-</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Low</span>
+                            <span id="lowPrice" class="detail-value">-</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label">Prev Close</span>
+                            <span id="prevClose" class="detail-value">-</span>
+                        </div>
+                    </div>
+
+                    <div id="demoNotice" class="demo-notice" style="display: none;">
+                        ℹ️ Using demo data. For live data, configure an API key.
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Real-time stock data powered by Yahoo Finance</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
